@@ -3,6 +3,7 @@
   "extends": [
     "config:recommended"
   ],
+  "lockFileMaintenance": { "enabled": true },
   "packageRules": [
     {
       "description": "One PR for all non-major updates across every manager",
