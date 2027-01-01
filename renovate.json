@@ -3,7 +3,9 @@
   "extends": [
     "config:recommended"
   ],
-  "lockFileMaintenance": { "enabled": true },
+  "minimumReleaseAge": "3 days",
+  "platformAutomerge": false,
+  "lockFileMaintenance": { "enabled": true, "automerge": true },
   "packageRules": [
     {
       "description": "One PR for all non-major updates across every manager",
@@ -16,6 +18,13 @@
       "matchUpdateTypes": ["major"],
       "groupName": "all major dependencies",
       "automerge": false
+    },
+    {
+      "description": "Dev tool minor and patch updates merge after CI passes; must stay last",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "non-major dev dependencies",
+      "automerge": true
     }
   ]
 }
